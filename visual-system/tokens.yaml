@@ -1,61 +1,62 @@
 # Mese visual tokens – source of truth for exact values.
 # Figma mirrors this file manually. Change here first, then in Figma.
-# category: FIX | FLEXIBLE | CREATIVE  (see README §3). Usage rules: rules/color.md
+# category: FIX | FLEXIBLE | CREATIVE  (see README §3)
 
-version: 0.2.0
-status: draft   # proposed values; designer review pending
+version: 0.1.0
+status: draft   # values are starting points; finalised in step 2
 
-neutrals:
-  paper: { hex: "#FBF3E6", name_hu: Papír, role: lightest background, sky base, replaces white }
-  cream: { hex: "#F0D8B5", name_hu: Krém,  role: warm light ground, ornament ground }
-  ink:   { hex: "#3A2F3B", name_hu: Tinta, role: darkest tone, eyes, face details, replaces black }
-
-# Each hue: light = base mixed 55% toward paper, dark = base mixed 45% toward ink.
-hues:
-  sunlight:   { name_hu: Napfény,   light: "#F8E0A8", base: "#F4C95D", dark: "#A0844E", role: "accent: sun, gold, light, magic sparkle" }
-  terracotta: { name_hu: Terrakotta, light: "#F3C5AD", base: "#E98C68", dark: "#9A6254", role: "roofs, pottery, earth, warm clothing" }
-  folk_red:   { name_hu: Pipacs,     light: "#E4A59A", base: "#C8463D", dark: "#883C3C", role: "accent: folk ornament, tulips, ribbons", status: new-proposal }
-  raspberry:  { name_hu: Málna,      light: "#EBBDB9", base: "#D77C83", dark: "#905963", role: "flowers, cheeks (light), soft clothing" }
-  lavender:   { name_hu: Levendula,  light: "#C9B6C6", base: "#8C6C9E", dark: "#675171", role: "dusk, magic, far mountains" }
-  sky_blue:   { name_hu: Égkék,      light: "#BFD2DD", base: "#76A9D1", dark: "#5B728E", role: "sky, water, cool clothing" }
-  sage:       { name_hu: Zsálya,     light: "#C5D8C4", base: "#83B69B", dark: "#627970", role: "meadow, leaves, foliage" }
-  forest:     { name_hu: Erdő,       light: "#AFB6A4", base: "#536B54", dark: "#485049", role: "deep forest, dark foliage, tree trunks shadow" }
-
-# Proposal – to be confirmed by the designer. Each: base + paired shadow.
-skin:
-  skin_1: { base: "#F6D2B8", shadow: "#E3B395" }
-  skin_2: { base: "#EDBB94", shadow: "#D39C74" }
-  skin_3: { base: "#C68A5E", shadow: "#A56E48" }
-  skin_4: { base: "#8D5A3B", shadow: "#6E442D" }
-
-hair:
-  black:      { base: "#3A2F3B", shadow: "#2A2230" }
-  dark_brown: { base: "#5A3A2C", shadow: "#432B22" }
-  chestnut:   { base: "#8A4F2E", shadow: "#6C3C24" }
-  blond:      { base: "#E3B964", shadow: "#C49A4A" }
-  red:        { base: "#C0623A", shadow: "#9A4C2C" }
-
-characters_v1:
-  boy:  { skin: skin_2, hair: chestnut,   category: FLEXIBLE }   # default, proposal
-  girl: { skin: skin_2, hair: dark_brown, category: FLEXIBLE }   # default, proposal
+colors:
+  # Starting palette from earlier exploration. Roles are proposals; contrast not yet checked.
+  sunlight:
+    hex: "#F4C95D"
+    name_hu: Napfény
+    role: accent / light, sun, gold details
+    category: FIX
+  terracotta:
+    hex: "#E98C68"
+    name_hu: Terrakotta
+    role: warm accent / roofs, pottery, clothing
+    category: FIX
+  sage:
+    hex: "#83B69B"
+    name_hu: Zsálya
+    role: secondary nature / meadows, leaves
+    category: FIX
+  sky_blue:
+    hex: "#76A9D1"
+    name_hu: Égkék
+    role: sky, water
+    category: FIX
+  cream:
+    hex: "#F0D8B5"
+    name_hu: Krém
+    role: neutral light / backgrounds, paper, skin-adjacent highlights
+    category: FIX
+  lavender:
+    hex: "#8C6C9E"
+    name_hu: Levendula
+    role: magic, dusk, mystery
+    category: FIX
+  raspberry:
+    hex: "#D77C83"
+    name_hu: Málna
+    role: folk-embroidery accent, flowers, cheeks
+    category: FIX
+  forest:
+    hex: "#536B54"
+    name_hu: Erdő
+    role: dark nature / forest depth, darkest tone candidate
+    category: FIX
+  # TODO step 2: outline/darkest colour, skin tones, tints/shades per colour, usage ratios.
 
 proportions:
   child_character:
     apparent_age: "5-7"
-    head_to_body_ratio: "1:3"      # child height = 3 head heights
+    head_to_body_ratio: "1:3"   # approximate, to be fixed in step 2
     category: FIX
-  scale_unit: "C = child height"   # see rules/shapes-and-proportions.md
-  corner_radius: "15-25% of shorter side"
-  outline_width: "1-1.5% of asset height (tonal, optional)"
-  min_feature_size: "1% of asset height"
+  # TODO step 2: eye size relative to head, outline width, corner radius scale.
 
-lighting:
-  direction: upper-left
-  shadow: "one flat shape per form, hue's dark step"
-
-ratios:
-  dominant: 0.60
-  secondary: 0.30
-  accent_max: 0.10
-  max_hues_per_asset: 5
-  max_hues_per_object: 3
+variants:
+  child_character:
+    gender: [boy, girl]   # v1 only; hair/eyes/clothing customisation later
+    category: FLEXIBLE
