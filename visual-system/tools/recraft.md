@@ -11,7 +11,8 @@ Sources: Recraft docs (styles, V4 Styles model, custom-style how-to, MCP referen
 | **V4 Styles**: a custom style is built from **1–10 reference images** (PNG/JPG/WEBP), with no training step | ✅ verified |
 | V4 Styles has **no "style prompt" text field**. The style comes from the images only. | ✅ verified |
 | The legacy (V2/V3) custom-style flow still has a style prompt field, plus Mimic / Type / Palette settings | ✅ verified (legacy, **not used** by Mese) |
-| **Precise** (default, follows references closely) and **Flexible** (matches the general vibe) modes | ✅ verified (exact UI location: see §4) |
+| **Precise** (default, follows references closely) and **Flexible** (matches the general vibe) modes, **set when the style is created** | ✅ verified in UI 2026-11-30 |
+| Custom styles **can be shared with the team** | ✅ verified in UI 2026-11-30 |
 | **V4 Styles Vector** model outputs **SVG** with a custom style (a Pro vector variant also exists) | ✅ verified |
 | A style is reusable via `style_id` and **must be used with the model it was created with** | ✅ verified |
 | Regular **V4.1** models (incl. V4.1 Vector) **do not accept custom styles** | ✅ verified (some sources conflict, see §4) |
@@ -28,7 +29,8 @@ Sources: Recraft docs (styles, V4 Styles model, custom-style how-to, MCP referen
 | `Mese – Object v1` | `references/style-sets/object/` | V4 Styles Vector | Precise |
 | `Mese – Map v1` | `references/style-sets/map/` | V4 Styles Vector | Precise |
 
-- Start with **Precise**. Try **Flexible** only for backgrounds or the map if results look too repetitive. Record the decision in `CHANGELOG.md`.
+- Start with **Precise**. The mode is fixed at creation, so trying **Flexible** means creating a second style from the same set (e.g. `Mese – Background v1 (Flexible)`). Keep the better one and record the decision in `CHANGELOG.md`.
+- Share all four styles with the team so everyone generates with the same style versions.
 - **Style-set curation rules:**
   - 6–10 images per set.
   - One asset type per set: no characters in background references.
@@ -52,8 +54,6 @@ Sources: Recraft docs (styles, V4 Styles model, custom-style how-to, MCP referen
 
 ## 4. Open questions – check in the Recraft UI
 
-- [ ] Can custom styles be **shared with teammates** or across projects? Where?
-- [ ] Where exactly is the **Precise / Flexible** switch: at style creation, or per generation?
 - [ ] Does a style built from PNG references work well with the **Vector** model, or do vector references help?
 - [ ] **Prompt length limit** for V4 Styles (secondary source: ~10,000 characters; unconfirmed).
 - [ ] Does V4.1 really reject custom styles in the web app? (Some third-party pages disagree.) Mese uses V4 Styles regardless.
