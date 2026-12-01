@@ -1,6 +1,6 @@
 # MESE – Vizuális rendszer (Visual System)
 
-> Verzió: **v0.1.0 – architektúra** · Státusz: vázlat, a szabálytartalom a 2. lépésben készül.
+> Verzió: **v0.2 (folyamatban)** · Az art direction és a színrendszer jóváhagyva; a többi szabály a 2. lépés következő köreiben készül.
 
 Ez a mappa a Mese alkalmazás illusztrációs világának központi, írásos szabályrendszere. Célja, hogy bármikor, bármelyik AI-eszközzel új, a Mese arculatához illeszkedő illusztráció készülhessen anélkül, hogy minden alkalommal újra kellene fogalmazni a stílust.
 
@@ -84,5 +84,5 @@ visual-system/
 ## 7. Ütemterv
 
 - **1. lépés – Architektúra** ✅ (ez a verzió)
-- **2. lépés – Szabályok:** art direction, paletta finomítása, arányok, karakter, háttér, tárgy, térkép, kompozíció, tiltások, promptsablonok.
+- **2. lépés – Szabályok:** 🟡 art direction ✅, színrendszer ✅; következik: formavilág, karakter, háttér, tárgy, térkép, kompozíció, style block. Részletek: art direction, paletta finomítása, arányok, karakter, háttér, tárgy, térkép, kompozíció, tiltások, promptsablonok.
 - **3. lépés – Teszt:** stílus nélküli kezdő generálás két eszközzel → válogatás → 4 Recraft-stílus → tesztképek (fiú, lány, erdő, kastély, tárgy, térképrészlet) → finomítás.

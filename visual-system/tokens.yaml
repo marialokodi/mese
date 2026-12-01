@@ -1,60 +1,46 @@
 # Mese visual tokens – source of truth for exact values.
 # Figma mirrors this file manually. Change here first, then in Figma.
-# category: FIX | FLEXIBLE | CREATIVE  (see README §3)
+# category: FIX | FLEXIBLE | CREATIVE (see README §3). Usage rules: rules/color.md
 
-version: 0.1.0
-status: draft   # values are starting points; finalised in step 2
+version: 0.2.0
+status: approved-palette   # palette approved by designer 2026-12-01; roles partly open
 
-colors:
-  # Starting palette from earlier exploration. Roles are proposals; contrast not yet checked.
-  sunlight:
-    hex: "#F4C95D"
-    name_hu: Napfény
-    role: accent / light, sun, gold details
-    category: FIX
-  terracotta:
-    hex: "#E98C68"
-    name_hu: Terrakotta
-    role: warm accent / roofs, pottery, clothing
-    category: FIX
-  sage:
-    hex: "#83B69B"
-    name_hu: Zsálya
-    role: secondary nature / meadows, leaves
-    category: FIX
-  sky_blue:
-    hex: "#76A9D1"
-    name_hu: Égkék
-    role: sky, water
-    category: FIX
-  cream:
-    hex: "#F0D8B5"
-    name_hu: Krém
-    role: neutral light / backgrounds, paper, skin-adjacent highlights
-    category: FIX
-  lavender:
-    hex: "#8C6C9E"
-    name_hu: Levendula
-    role: magic, dusk, mystery
-    category: FIX
-  raspberry:
-    hex: "#D77C83"
-    name_hu: Málna
-    role: folk-embroidery accent, flowers, cheeks
-    category: FIX
-  forest:
-    hex: "#536B54"
-    name_hu: Erdő
-    role: dark nature / forest depth, darkest tone candidate
-    category: FIX
-  # TODO step 2: outline/darkest colour, skin tones, tints/shades per colour, usage ratios.
+neutrals:
+  canvas:    { hex: "#FAF1E3", name_hu: Vászon,        role: "base / paper colour of every illustration" }
+  indigo:    { hex: "#22305C", name_hu: Indigó,        role: "dark anchor: eyes, outline (if B), deepest details; replaces black" }
+  night_sky: { hex: "#2B3A6C", name_hu: Éjszakai ég, role: "night mood sky" }
+
+# light = base mixed 55% toward canvas · dark = base mixed 40% toward indigo
+hues:
+  folk_red:   { name_hu: Pipacs,    light: "#EBA192", base: "#D93F2E", dark: "#903940" }
+  rose:       { name_hu: Rózsa,     light: "#F2BBC2", base: "#E9799A", dark: "#995C81" }
+  sun_yellow: { name_hu: Napsárga,  light: "#F7D693", base: "#F3B431", dark: "#9F7F42" }
+  green:      { name_hu: Zöld,      light: "#A5CAA5", base: "#3E9A5A", dark: "#33705B" }
+  blue:       { name_hu: Kék,       light: "#A5BCD6", base: "#3D7CC6", dark: "#325E9C" }
+  earth:      { name_hu: Föld,      light: "#D2B097", base: "#A0603A", dark: "#6E4D48" }
+
+# All four are part of the palette; v1 uses only v1_default. shadow = skin mixed 25% toward earth.dark
+skin:
+  skin_1: { base: "#F7D5BD", shadow: "#D5B3A0" }
+  skin_2: { base: "#EEBE98", shadow: "#CEA284" }
+  skin_3: { base: "#C98C60", shadow: "#B27C5A" }
+  skin_4: { base: "#8C5A3B", shadow: "#84573E" }
+  v1_default: skin_2
+
+ratios:
+  dominant: 0.60
+  secondary: 0.30
+  accent_max: 0.10
+  max_hues_per_image: 5     # canvas, indigo, night_sky not counted
+  max_hues_per_object: 3
+
+moods: [day, night]   # day = default
 
 proportions:
   child_character:
     apparent_age: "5-7"
-    head_to_body_ratio: "1:3"   # approximate, to be fixed in step 2
+    head_to_body_ratio: "1:3"   # approximate, fixed in the shapes round
     category: FIX
-  # TODO step 2: eye size relative to head, outline width, corner radius scale.
 
 variants:
   child_character:
